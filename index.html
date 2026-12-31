@@ -1,0 +1,751 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy New Year 2027</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+   width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background: #000014;
+    color: white;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    box-sizing: border-box;
+}
+
+
+/* BACKGROUND VIDEO */
+
+.video-background {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+
+    overflow: hidden;
+    z-index: 0;
+    background: #000014;
+}
+
+.video-background video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transform: translate(-50%, -50%);
+}
+
+
+/* DARK OVERLAY */
+
+.dark-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 20, 0.55);
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+/* FIREWORKS */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+/* MAIN CONTAINER */
+
+.container {
+    position: relative;
+    z-index: 3;
+
+    width: 90%;
+    max-width: 700px;
+
+    padding: 30px 20px;
+
+    animation: appear 1.5s ease;
+}
+
+
+/* STARS */
+
+.stars {
+    font-size: 30px;
+    animation: sparkle 1.5s infinite alternate;
+}
+
+
+/* TOP TEXT */
+
+.top-text {
+    color: #ffd700;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin: 20px 0;
+}
+
+
+/* HAPPY */
+
+.happy {
+    font-size: clamp(30px, 7vw, 65px);
+    font-weight: 900;
+
+    background: linear-gradient(
+        90deg, #fff, #ffd700, #ff8c00, #fff
+    );
+
+    background-size: 200%;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    animation: shine 3s linear infinite;
+}
+
+.year {
+    font-size: clamp(90px, 20vw, 170px);
+    font-weight: 900;
+    color: #ffd700;
+
+    text-shadow:
+        0 0 15px #ffb700,
+        0 0 40px #ff8c00;
+
+    animation: zoom 2s infinite alternate;
+}
+.line {
+    width: 150px;
+    height: 3px;
+    background: gold;
+
+    margin: 15px auto;
+
+    box-shadow: 0 0 15px gold;
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.8;
+
+    color: white;
+
+    max-width: 500px;
+    margin: auto;
+
+    text-shadow: 0 0 10px black;
+}
+.emoji {
+    font-size: 35px;
+    margin: 20px;
+
+    animation: bounce 1s infinite alternate;
+}
+button {
+    padding: 15px 35px;
+
+    border: 2px solid gold;
+    border-radius: 40px;
+
+    background: linear-gradient(
+        45deg, #ffb700, #ff6500
+    );
+
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 20px #ff9800;
+
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px gold;
+}
+
+button:active {
+    transform: scale(.95);
+}
+.footer {
+    margin-top: 25px;
+
+    color: white;
+    font-size: 13px;
+
+    text-shadow: 0 0 10px black;
+}
+.confetti {
+    position: fixed;
+    top: -20px;
+
+    width: 9px;
+    height: 15px;
+
+    z-index: 5;
+
+    animation: fall 4s linear forwards;
+    pointer-events: none;
+}
+@keyframes shine {
+    to {
+        background-position: 200%;
+    }
+}
+
+@keyframes zoom {
+    from {
+        transform: scale(.95);
+    }
+    to {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes sparkle {
+    from {
+        opacity: .4;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes bounce {
+    to {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+@media (max-width: 768px) {
+
+    .container {
+        width: 95%;
+        padding: 20px 12px;
+    }
+
+    .happy {
+        font-size: clamp(30px, 8vw, 50px);
+    }
+
+    .year {
+        font-size: clamp(80px, 19vw, 130px);
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+}
+@media (max-width: 500px) {
+
+    .container {
+        width: 96%;
+        padding: 15px 8px;
+    }
+
+    .top-text {
+        letter-spacing: 2px;
+        font-size: 10px;
+        margin: 12px 0;
+    }
+
+    .happy {
+        font-size: clamp(27px, 8vw, 40px);
+    }
+
+    .year {
+        font-size: clamp(75px, 23vw, 110px);
+    }
+
+    .message {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .emoji {
+        font-size: 28px;
+        margin: 12px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 15px;
+    }
+
+    .footer {
+        margin-top: 15px;
+        font-size: 11px;
+    }
+
+    .stars {
+        font-size: 24px;
+    }
+
+}
+@media (max-width: 380px) {
+
+    .year {
+        font-size: 70px;
+    }
+
+    .happy {
+        font-size: 27px;
+    }
+
+    .container {
+        padding: 10px 5px;
+    }
+
+}
+@media (max-height: 650px) {
+
+    .container {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .top-text {
+        margin: 8px 0;
+    }
+
+    .year {
+        font-size: clamp(60px, 15vh, 110px);
+    }
+
+    .emoji {
+        margin: 8px;
+    }
+
+    .footer {
+        margin-top: 10px;
+    }
+
+}
+
+@media (max-height: 450px) {
+
+    .container {
+        padding: 5px;
+    }
+
+    .top-text {
+        margin: 5px 0;
+    }
+
+    .year {
+        font-size: 60px;
+    }
+
+    .emoji {
+        font-size: 20px;
+        margin: 5px;
+    }
+
+    .footer {
+        margin-top: 5px;
+    }
+
+}
+
+
+</style>
+
+
+</head>
+  
+<body>
+
+<div class="video-background">
+
+    <video id="bgVideo"
+           autoplay
+           muted
+           loop
+           playsinline
+           preload="auto">
+
+        <source src="./newyearpo.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+</div>
+<div class="dark-overlay"></div>
+
+<canvas id="fireworks"></canvas>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <div class="stars">
+        ✨ ✦ ✨ ✦ ✨
+    </div>
+
+    <p class="top-text">
+        WELCOME TO A BRAND NEW BEGINNING
+    </p>
+
+    <h1 class="happy">
+        HAPPY NEW YEAR
+    </h1>
+
+    <h2 class="year">
+        2027
+    </h2>
+
+    <div class="line"></div> 
+    <div style="
+    width: 90%;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(135, 206, 235, 0.22);
+    border: 1px solid rgba(173, 216, 230, 0.5);
+    border-radius: 20px;
+
+    color: white;
+    text-align: center;
+    font-size: clamp(14px, 2.5vw, 19px);
+    line-height: 1.8;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    overflow-wrap: break-word;
+">
+
+    <p class="message" style="margin: 0;">
+
+        <br>
+
+        Wishing you a very Happy New Year 2027! May this year bring you happiness, good health, success, and countless opportunities. May every new day inspire you to achieve your goals and create beautiful memories. Wishing you and your family a wonderful year filled with peace, prosperity, and positivity.
+
+    </p>
+
+</div>
+
+
+    <div class="emoji">
+        🎉 🥳 🎆
+    </div>
+<button id="celebrate" style=" display: inline-block;
+    margin: 8px;
+    padding: 12px 20px;
+    max-width: 90%;
+    box-sizing: border-box;">The Epic Mahakavya of Indian Cinema ✨</button>
+
+<button id="newSongBtn" style="display: inline-block;
+    margin: 8px;
+    padding: 12px 20px;
+    max-width: 90%;
+    box-sizing: border-box;">Play New Song 🎵</button>
+
+<audio id="celebrationSong" loop>
+    <source src="ramu.mp4" type="audio/mp4">
+</audio>
+
+<audio id="newSong" loop>
+    <source src="apeg.mp4" type="audio/mpeg">
+</audio>
+
+    <p class="footer">
+        Made with ❤️ | Welcome 2027
+    </p>
+
+</div>
+</body>
+<script>
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+}
+
+resize();
+window.addEventListener("resize", resize);
+let particles = [];
+function firework(x, y) {
+
+    const colors = [
+        "#ffd700",
+        "#ff4500",
+        "#00ffff",
+        "#ff00ff",
+        "#ffffff",
+        "#00ff00",
+        "#ff1493"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+
+        particles.push({
+
+            x: x,
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+
+            life: 100,
+            maxLife: 100,
+
+            color: colors[
+                Math.floor(Math.random() * colors.length)
+            ]
+
+        });
+
+    }
+
+}
+
+function animate() {
+
+    ctx.clearRect(
+        0, 0,
+        canvas.width,
+        canvas.height
+    );
+
+    particles.forEach((p, index) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vy += 0.025;
+        p.life--;
+
+        ctx.globalAlpha = Math.max(
+            0,
+            p.life / p.maxLife
+        );
+
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            3,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(index, 1);
+        }
+
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+
+}
+animate();
+function createConfetti() {
+
+    const colors = [
+        "gold",
+        "red",
+        "cyan",
+        "pink",
+        "lime",
+        "orange"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left =
+            Math.random() * 100 + "vw";
+        confetti.style.background =
+            colors[
+                Math.floor(Math.random() * colors.length)
+            ];
+
+        confetti.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => {
+            confetti.remove();
+        }, 5000);
+
+    }
+
+}
+let fireworksInterval = null;
+document.getElementById("celebrate")
+.addEventListener("click", function() {
+
+    if (fireworksInterval !== null) {
+        return;
+    }
+    createConfetti();
+    firework(
+        Math.random() * canvas.width,
+        Math.random() * canvas.height * 0.6
+    );
+    fireworksInterval = setInterval(() => {
+
+        firework(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height * 0.6
+        );
+
+    }, 500);
+
+});
+
+const celebrateBtn = document.getElementById("celebrate");
+const newSongBtn = document.getElementById("newSongBtn");
+
+const song1 = document.getElementById("celebrationSong");
+const song2 = document.getElementById("newSong");
+
+let fireworksInterv = null;
+celebrateBtn.addEventListener("click", async function () {
+
+    if (!song1.paused) {
+        song1.pause();
+        song1.currentTime = 0;
+
+        celebrateBtn.innerHTML = "Celebrate Now ✨";
+
+        clearInterval(fireworksInterval);
+        fireworksInterval = null;
+
+        return;
+    }
+    song2.pause();
+    song2.currentTime = 0;
+    newSongBtn.innerHTML = "Play New Song 🎵";
+    try {
+        await song1.play();
+
+        celebrateBtn.innerHTML = "Stop Music 🔇";
+
+        createConfetti();
+
+        firework(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height * 0.6
+        );
+
+        clearInterval(fireworksInterval);
+
+        fireworksInterval = setInterval(() => {
+            firework(
+                Math.random() * canvas.width,
+                Math.random() * canvas.height * 0.6
+            );
+        }, 500);
+
+    } catch (error) {
+        console.log("Song could not play:", error);
+    }
+});
+newSongBtn.addEventListener("click", async function () {
+    if (!song2.paused) {
+        song2.pause();
+        song2.currentTime = 0;
+
+        newSongBtn.innerHTML = "Play New Song 🎵";
+        return;
+    }
+    song1.pause();
+    song1.currentTime = 0;
+
+    celebrateBtn.innerHTML = "Celebrate Now ✨";
+    clearInterval(fireworksInterval);
+    fireworksInterv = null;
+    try {
+        await song2.play();
+
+        newSongBtn.innerHTML = "Stop Music 🔇";
+
+    } catch (error) {
+        console.log("Song could not play:", error);
+    }
+});
+
+</script>
+
+</html>
